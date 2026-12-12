@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to back up WhatsApp chats to your PC or Mac (free, private) – WAVault guide</title>
+<meta name="description" content="Step-by-step guide: back up WhatsApp and WhatsApp Business chats, photos and videos from an Android phone to a Windows PC or Mac, and read them in your browser. Uses the end-to-end encrypted backup and your 64-digit key. Free, nothing uploaded.">
+<link rel="canonical" href="https://wavault.vercel.app/guide">
+<meta name="theme-color" content="#161717">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to back up WhatsApp chats to your PC or Mac">
+<meta property="og:description" content="Back up WhatsApp and WhatsApp Business chats and media to your computer and read them in the browser. Free and private.">
+<meta property="og:url" content="https://wavault.vercel.app/guide">
+<meta property="og:image" content="https://wavault.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711%27 fill=%27%2321c063%27/%3E%3Cpath d=%27M7 10h10v2H7zm0 4h7v2H7z%27 fill=%27%23111%27/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "How to back up WhatsApp chats to a PC or Mac with WAVault",
+      "description": "Back up WhatsApp or WhatsApp Business chats and media from an Android phone to a computer, and read them in the browser.",
+      "totalTime": "PT10M",
+      "tool": [{ "@type": "HowToTool", "name": "Android phone with WhatsApp or WhatsApp Business" }, { "@type": "HowToTool", "name": "Windows PC or Mac with Chrome or Edge" }],
+      "step": [
+        { "@type": "HowToStep", "name": "Turn on the end-to-end encrypted backup", "text": "In WhatsApp open Settings, Chats, Chat backup, End-to-end encrypted backup, and turn it on." },
+        { "@type": "HowToStep", "name": "Choose the 64-digit key", "text": "Pick Use 64-digit encryption key instead, generate the key and save it in a password manager." },
+        { "@type": "HowToStep", "name": "Make a fresh backup", "text": "Tap Back up so the phone has an up-to-date .crypt15 backup." },
+        { "@type": "HowToStep", "name": "Connect the phone", "text": "Turn on USB debugging and plug the phone in, or copy the WhatsApp folder from Android/media/com.whatsapp to the computer." },
+        { "@type": "HowToStep", "name": "Back up with WAVault", "text": "Open WAVault, click +, pick the phone or folder, enter the 64-digit key and start. Choose a folder on your computer to keep the backup." },
+        { "@type": "HowToStep", "name": "Read your chats", "text": "Open any chat to read messages, photos, videos and voice notes in the browser." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I back up WhatsApp chats to my PC or Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Turn on WhatsApp's end-to-end encrypted backup with a 64-digit key, then open WAVault in Chrome or Edge, connect the phone by USB or pick the copied WhatsApp folder, and enter the key. WAVault decrypts the backup and saves chats and media to a folder on your computer." } },
+        { "@type": "Question", "name": "Does it work with WhatsApp Business?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. WAVault backs up WhatsApp, WhatsApp Business and Samsung Dual Messenger copies, each with its own key." } },
+        { "@type": "Question", "name": "Are my chats uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. WAVault has no server. Decryption and storage happen inside your browser and on your computer. The page is not allowed to send data to other hosts." } },
+        { "@type": "Question", "name": "Can I read a WhatsApp .crypt15 backup on my computer?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you have the 64-digit key for that backup. WAVault decrypts msgstore.db.crypt15 in the browser and shows the chats." } },
+        { "@type": "Question", "name": "Can I open a normal .crypt14 backup?", "acceptedAnswer": { "@type": "Answer", "text": "No. The key for a .crypt14 backup is locked inside the phone and needs root access. Turn on the end-to-end encrypted backup with a 64-digit key instead; it only takes a minute." } },
+        { "@type": "Question", "name": "Can I transfer WhatsApp chats to a new phone with WAVault?", "acceptedAnswer": { "@type": "Answer", "text": "No. WAVault keeps a readable copy of your chats on your computer. To move chats to a new phone, use WhatsApp's own Transfer chats or restore from Google Drive." } },
+        { "@type": "Question", "name": "Is WAVault free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. WAVault is free and open source under the MIT license." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #161717; color: #e9edef; font: 16px/1.6 "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  a { color: #21c063; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 40px 0 8px; }
+  h3 { font-size: 17px; margin: 24px 0 4px; }
+  p, li { color: #d1d7db; }
+  .cta { display: inline-block; margin: 16px 0; padding: 10px 22px; border-radius: 22px; background: #21c063; color: #111; font-weight: 600; text-decoration: none; }
+  code { background: #242626; padding: 1px 5px; border-radius: 4px; }
+  footer { margin-top: 56px; font-size: 13px; color: #a3a7a8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How to back up WhatsApp chats to your PC or Mac</h1>
+  <p>WAVault is a free, private tool that copies your WhatsApp or WhatsApp Business chats, photos, videos and voice notes from an Android phone to your computer, then lets you read them in the browser. It works on Windows, macOS and Linux. There is no account and no server: nothing is uploaded.</p>
+  <a class="cta" href="/">Open WAVault</a>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>An Android phone with WhatsApp or WhatsApp Business.</li>
+    <li>A Windows PC or Mac. Chrome or Edge give every feature; Firefox and Safari 26+ can import a copied folder.</li>
+    <li>WhatsApp's end-to-end encrypted backup, turned on with a 64-digit key (steps below).</li>
+  </ul>
+
+  <h2>Step 1: turn on the 64-digit backup key</h2>
+  <ol>
+    <li>In WhatsApp, open <b>Settings → Chats → Chat backup</b>.</li>
+    <li>Tap <b>End-to-end encrypted backup → Turn on</b>.</li>
+    <li>Choose <b>Use 64-digit encryption key instead</b> and generate the key. Save it in a password manager.</li>
+    <li>Tap <b>Back up</b>. The phone now has a fresh <code>.crypt15</code> backup.</li>
+  </ol>
+  <p>Do this once for each app: WhatsApp, WhatsApp Business and any Dual Messenger copy.</p>
+
+  <h2>Step 2: connect the phone</h2>
+  <h3>Option A: USB (Chrome or Edge)</h3>
+  <p>Turn on <b>Developer options → USB debugging</b> on the phone and plug it in. WAVault finds every WhatsApp on the phone, its media and your contact names by itself.</p>
+  <h3>Option B: copy the folder (any browser)</h3>
+  <p>Open the phone's files (Windows: File Explorer; Mac: the free OpenMTP app), go to <code>Internal storage/Android/media/com.whatsapp</code> (or <code>com.whatsapp.w4b</code> for WhatsApp Business) and copy the <b>WhatsApp</b> folder to your computer.</p>
+
+  <h2>Step 3: back up with WAVault</h2>
+  <ol>
+    <li>Open <a href="/">WAVault</a> and click <b>+</b>.</li>
+    <li>Pick the phone or the copied folder, tick the apps and enter each 64-digit key.</li>
+    <li>Click <b>Save to a folder on this computer</b> so the backup lives on your disk, not just in the browser.</li>
+  </ol>
+  <p>Later backups only copy new photos and videos. To restore on another computer or after clearing the browser, pick the same folder again.</p>
+
+  <h2>Questions</h2>
+  <h3>Does it work with WhatsApp Business?</h3>
+  <p>Yes. WhatsApp, WhatsApp Business and Samsung Dual Messenger copies are all supported, each with its own key.</p>
+  <h3>Are my chats uploaded anywhere?</h3>
+  <p>No. Decryption and storage happen inside your browser and on your computer. The site's security policy blocks it from sending data to other hosts.</p>
+  <h3>Can I read a .crypt15 backup on my computer?</h3>
+  <p>Yes, with the 64-digit key for that backup.</p>
+  <h3>Can I open a normal .crypt14 backup?</h3>
+  <p>No. Its key is locked inside the phone and needs root access. Turning on the 64-digit key takes a minute and works without root.</p>
+  <h3>Can I transfer WhatsApp to a new phone with this?</h3>
+  <p>No. WAVault keeps a readable copy on your computer. To move chats to a new phone, use WhatsApp's own <b>Transfer chats</b> or restore from Google Drive.</p>
+  <h3>Is it free?</h3>
+  <p>Yes, free and open source under the MIT license.</p>
+
+  <footer>WAVault is an independent project, not affiliated with WhatsApp LLC or Meta Platforms, Inc. “WhatsApp” is a trademark of WhatsApp LLC. Use it only with your own backups.</footer>
+</main>
+</body>
+</html>

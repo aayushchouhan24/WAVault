@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vercel/
+
+# local tooling
+.claude/
+.impeccable/
+
+# never commit chat data or keys
+*.crypt14
+*.crypt15
+*.db
+*.vcf
+backups/
+.env*
