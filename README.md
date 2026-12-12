@@ -10,7 +10,7 @@
 [![Guide](https://img.shields.io/badge/Step--by--step-guide-242626?style=for-the-badge)](https://wavault.vercel.app/guide)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/aayushchouhan24/wavault?style=flat-square)](https://github.com/aayushchouhan24/wavault/stargazers)
+[![Stars](https://img.shields.io/github/stars/aayushchouhan24/WAVault?style=flat-square)](https://github.com/aayushchouhan24/WAVault/stargazers)
 ![No server](https://img.shields.io/badge/server-none-21c063?style=flat-square)
 ![Works on](https://img.shields.io/badge/works%20on-Windows%20%7C%20macOS%20%7C%20Linux-informational?style=flat-square)
 
@@ -38,7 +38,9 @@ Full walkthrough: **[How to back up WhatsApp chats to your PC or Mac](https://wa
 - **Familiar dark chat UI.** Chat list, groups, quoted replies, day separators and lazy-loaded history.
 - **Saved to a folder on your computer.** In Chrome or Edge, backups go into a folder you pick, so there is no browser size limit and clearing the browser loses nothing. Pick the same folder in Chrome or Edge on any computer to restore.
 - **Works on Windows, macOS and Linux.** Chrome and Edge get every feature. Firefox and Safari (version 26 or newer) can import from a folder and keep backups in browser storage.
-- **Multiple snapshots.** Each backup is kept as its own snapshot, so you can switch between them or delete one.
+- **Send to your phone with a QR code.** Scan it and the backup copies straight from the computer to the phone over WebRTC, end-to-end encrypted. No cable, no cloud. A `.wavault` file is the fallback.
+- **Installable app. Install WAVault from Chrome or Edge to get its own window and desktop icon. It works offline, and once you pick the backup folder it never asks again.
+- **Multiple snapshots. Each backup is kept as its own snapshot, so you can switch between them or delete one.
 
 ## How it works
 
@@ -62,6 +64,8 @@ browser ── WebCrypto: HKDF-style key derivation + AES-256-GCM decrypt
 | [`src/chatdb.js`](src/chatdb.js) | Queries chats and messages from the decrypted SQLite database |
 | [`src/keys.js`](src/keys.js) | PIN-locked key storage (PBKDF2 + AES-GCM) |
 | [`src/contacts.js`](src/contacts.js) | vCard parser and phone-number matching |
+| [`src/transfer.js`](src/transfer.js) | Encrypted `.wavault` bundle format (AES-256-GCM, 1 MiB frames) |
+| [`src/p2p.js`](src/p2p.js) | Live computer-to-phone transfer over WebRTC |
 | [`src/main.js`](src/main.js) | The interface: chat list, messages, backup wizard, storage settings |
 
 ## Before you start: turn on the 64-digit key
@@ -90,10 +94,29 @@ Close any desktop `adb` or Android Studio first, because only one program can ho
 
 | Browser | Storage | Survives clearing the browser |
 | --- | --- | --- |
-| Chrome, Edge (Windows, macOS, Linux) | A folder you pick on your computer | Yes. Pick the folder again to restore |
+| Chrome, Edge (Windows, macOS, Linux) | A folder you pick once, for example `Documents/WAVaultBackups` | Yes. Pick the folder again to restore |
+| Brave | Same as Chrome after enabling `brave://flags/#file-system-access-api` | Yes, once enabled |
 | Firefox, Safari 26+ | Browser storage (OPFS) | No |
 
-On the start screen, click **Save to a folder on this computer**. Any backups already in the browser are copied into that folder. After that, new backups are written there directly. On a new computer or a freshly cleared browser, click the same button and pick the existing folder: every backup reappears. Put the folder on a drive you back up, or in a synced folder.
+The first time you start a backup, a folder window opens: go to **Documents**, click **New folder**, name it `WAVaultBackups` and select it. Every later backup saves there automatically. (Browsers block a website from writing to a fixed path, or to Documents itself, without this one pick.) Any backups already in the browser are copied into that folder. After that, new backups are written there directly. On a new computer or a freshly cleared browser, click the same button and pick the existing folder: every backup reappears. Put the folder on a drive you back up, or in a synced folder.
+
+### Install as an app (recommended)
+
+In Chrome or Edge, click **Install app** on the WAVault start screen, or the install icon in the address bar. WAVault then:
+
+- opens in its own window from the desktop, Start menu or Dock;
+- works offline after the first visit;
+- keeps permission to your backup folder, so after the one-time pick every backup saves without asking;
+- is much less likely to have its storage cleared by the browser.
+
+### Read your chats on your phone
+
+1. On the computer, open a backup and click **Send to phone**, then **Show QR code**.
+2. Scan the QR code with the phone's camera and open the link. The backup copies across and opens on the phone.
+
+Keep both devices on the same Wi-Fi for the fastest transfer. If a direct connection is not possible, click **Save as file instead**: WAVault saves an encrypted `.wavault` file and shows a QR code. Move the file to the phone (Quick Share, USB, Google Drive), scan the QR code, and pick the file.
+
+**How it stays private:** the QR code holds a fresh 256-bit key in the part of the link after `#`, which browsers never send to any server. Every byte is encrypted with that key (AES-256-GCM) before it leaves the computer, and travels inside WebRTC's own encrypted channel. The free [PeerJS](https://peerjs.com) server only introduces the two devices; it never sees chat data or the key.
 
 ### From a folder (any browser)
 
@@ -103,7 +126,7 @@ On the start screen, click **Save to a folder on this computer**. Any backups al
 
 ## Privacy and security
 
-- **No server, no analytics, no tracking.** After the page loads its own files, it makes no network requests. The deployed Content-Security-Policy sets `connect-src 'self'`, so the page cannot send data to other hosts.
+- **No server, no analytics, no tracking.** After the page loads its own files, it makes no network requests, except to the PeerJS introduction server while you use **Send to phone**. The deployed Content-Security-Policy allows only this site and `0.peerjs.com`.
 - **Your key never leaves the browser.** If you choose to remember it, it is encrypted with a key derived from your PIN (PBKDF2-SHA256, 600,000 iterations) and kept in `localStorage`. Saved keys stay in the browser, not in the backup folder, so clearing the browser forgets them. Keep the 64-digit key in a password manager.
 - **Decrypted chats are stored on this computer only:** in the folder you picked, or in the browser's private storage (OPFS). The folder holds readable chat databases and media, so keep it somewhere private, for example an encrypted drive. Use **Delete this backup** to remove one.
 - A short PIN protects against casual access, not against someone who copies your browser profile and guesses the PIN offline. Use a long PIN on shared computers.
@@ -141,7 +164,7 @@ WebUSB only works on HTTPS or `localhost`.
 - Android phones only. iPhone backups use a different format. The computer can be Windows, macOS or Linux.
 - Read-only: you cannot send messages or restore a backup to the phone.
 - Android does not let USB read some separate profiles (for example Samsung Secure Folder or a work profile). Use the folder option for those.
-- The computer folder needs Chrome or Edge (File System Access API).
+- The computer folder needs Chrome or Edge (File System Access API). Brave has it turned off by default: enable `brave://flags/#file-system-access-api` and restart Brave.
 - Times are shown in Indian Standard Time (`Asia/Kolkata`). Change `TZ` in [`src/main.js`](src/main.js) for another zone.
 - Some newer message types show as a label (for example "Poll") rather than their full content.
 
@@ -177,7 +200,7 @@ WAVault is an independent project. It is not affiliated with, endorsed by or spo
 
 If WAVault helped you, give it a star. It helps other people find it.
 
-[![GitHub stars](https://img.shields.io/github/stars/aayushchouhan24/wavault?style=social)](https://github.com/aayushchouhan24/wavault/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/aayushchouhan24/WAVault?style=social)](https://github.com/aayushchouhan24/WAVault/stargazers)
 
 ---
 

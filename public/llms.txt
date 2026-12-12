@@ -16,6 +16,8 @@ Facts:
 - Cannot open ordinary .crypt14 backups (their key needs root), cannot send messages, and does not transfer chats to a new phone.
 - Backups are saved to a folder the user picks (Chrome/Edge) or in browser storage; picking the folder again restores them.
 - Android phones only; the computer can be Windows, macOS or Linux.
+- Installable as an app (PWA) from Chrome or Edge; works offline.
+- Send to phone: a QR code moves the backup from the computer to a phone over WebRTC, encrypted with a key that only exists in the QR code. PeerJS's server is used only for the introduction. Fallback: an encrypted .wavault file.
 - Free, MIT license. Not affiliated with WhatsApp LLC or Meta.
 
 ## Links

@@ -6,7 +6,7 @@
   "homepage": "https://wavault.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aayushchouhan24/wavault.git"
+    "url": "git+https://github.com/aayushchouhan24/WAVault.git"
   },
   "author": "Aayush Chouhan (https://github.com/aayushchouhan24)",
   "license": "MIT",
@@ -35,13 +35,15 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node test/contacts.test.mjs && node test/crypt15.test.mjs",
+    "test": "node test/contacts.test.mjs && node test/crypt15.test.mjs && node test/transfer.test.mjs",
     "check": "npm test && npm run build"
   },
   "dependencies": {
     "@yume-chan/adb": "^2.6.4",
     "@yume-chan/adb-credential-web": "^2.1.0",
     "@yume-chan/adb-daemon-webusb": "^2.3.2",
+    "peerjs": "^1.5.5",
+    "qrcode-generator": "^2.0.4",
     "sql.js": "^1.17.0"
   },
   "devDependencies": {

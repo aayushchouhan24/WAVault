@@ -16,7 +16,7 @@ In scope:
 
 - Anything that sends chat data, keys or PINs off the device.
 - Script injection through message text, contact names or file names.
-- Weaknesses in the key vault (`src/keys.js`) or the decryption code (`src/crypt15.js`).
+- Weaknesses in the key vault (`src/keys.js`), the decryption code (`src/crypt15.js`) or the phone transfer (`src/transfer.js`, `src/p2p.js`).
 - Gaps in the deployed security headers (`vercel.json`).
 
 Out of scope:

@@ -12,6 +12,8 @@ let pending = null;              // linked PC folder that needs a click to re-gr
 const opfs = () => navigator.storage.getDirectory();
 
 export const folderSupported = () => 'showDirectoryPicker' in window;
+export const isBrave = () => !!navigator.brave;  // Brave hides the folder API behind a flag
+export const FOLDER = 'WAVaultBackups';
 /** 'pc' | 'reconnect' (folder linked, needs a click) | 'browser' */
 export const where = () => disk ? 'pc' : pending ? 'reconnect' : 'browser';
 export const folderName = () => (disk || pending)?.name || '';
@@ -47,9 +49,22 @@ export async function reconnect() {
   return true;
 }
 
-/** Pick a PC folder (also how a wiped browser restores: pick the folder the backups are in). */
+/** A folder that already holds backups: one of its subfolders has a runs/ folder. */
+async function holdsBackups(h) {
+  for await (const [, sub] of h.entries()) {
+    if (sub.kind === 'directory' && await sub.getDirectoryHandle('runs').then(() => true, () => false)) return true;
+  }
+  return false;
+}
+
+/**
+ * Pick a folder on this computer. Picking Documents (or any folder) uses a WAVaultBackups folder inside it,
+ * created if missing. Picking WAVaultBackups itself, or any folder that already holds backups, uses it as is,
+ * which is also how a wiped browser restores.
+ */
 export async function linkFolder() {
-  const h = await window.showDirectoryPicker({ id: 'wavault', mode: 'readwrite', startIn: 'documents' });
+  let h = await window.showDirectoryPicker({ id: 'wavault', mode: 'readwrite', startIn: 'documents' });
+  if (h.name !== FOLDER && !await holdsBackups(h)) h = await h.getDirectoryHandle(FOLDER, { create: true });
   disk = h; pending = null;
   await saveHandle(h);
   return h.name;
@@ -96,6 +111,18 @@ export async function dirs(path) {
 export async function remove(path) {
   const [parts, name] = split(path);
   try { await (await dirAt(parts, false)).removeEntry(name, { recursive: true }); } catch { /* already gone */ }
+}
+
+/** Every file under path, as full paths. */
+export async function list(path) {
+  const out = [];
+  async function walk(d, p) {
+    for await (const [name, h] of d.entries()) {
+      if (h.kind === 'directory') await walk(h, `${p}/${name}`); else out.push(`${p}/${name}`);
+    }
+  }
+  try { await walk(await dirAt(path.split('/'), false), path); } catch { /* missing folder: no files */ }
+  return out;
 }
 
 export const json = async path => { const f = await file(path); return f ? JSON.parse(await f.text()) : null; };

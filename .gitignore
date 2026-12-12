@@ -11,5 +11,6 @@ dist/
 *.crypt15
 *.db
 *.vcf
+*.wavault
 backups/
 .env*
